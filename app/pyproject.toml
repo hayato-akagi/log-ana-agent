@@ -1,0 +1,16 @@
+[project]
+name = "device-log-agent"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit",
+    # 5whys のなぜなぜ連鎖をフローチャートとして描画する。フロントエンドを同梱
+    # しており、オンプレ運用でも外部CDNに出ない。altair<5 を要求するため altair は
+    # 4系に固定される（本アプリは altair を直接使わず st.*_chart も未使用）。
+    "streamlit-mermaid",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]

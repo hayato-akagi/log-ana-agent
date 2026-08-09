@@ -1,0 +1,41 @@
+# llama-swap 設定。llm/models/ 配下のggufをオンデマンドでホットスワップする
+# （常時メモリに乗るのはリクエストされた1モデル分のみ。matrix機能は未使用）。
+# アプリ側の LLM_BASE_URL をこの llama-swap の待受ポートに向けること。
+#
+# ${LLAMA_SERVER_BIN} / ${MODELS_DIR} / ${LLM_CONTEXT_SIZE} は環境変数から解決する:
+# - docker-compose 実行時: docker-compose.yml の environment で設定済み
+# - uv/ホスト実行時: 起動前にシェルで export すること（llm/README.md 参照）
+#
+# モデルを追加する場合はこのファイルにエントリを追加するだけでよい
+# （docker-composeやDockerfileの変更は不要）。
+
+healthCheckTimeout: 300
+
+macros:
+  "llama_server_bin": "${env.LLAMA_SERVER_BIN}"
+  "models_dir": "${env.MODELS_DIR}"
+  "ctx_size": "${env.LLM_CONTEXT_SIZE}"
+
+models:
+  gemma-2-9b-it-Q4_K_M:
+    cmd: |
+      ${llama_server_bin}
+      --port ${PORT}
+      -m ${models_dir}/gemma-2-9b-it-Q4_K_M.gguf
+      -c ${ctx_size}
+      --parallel 1
+    # app/src/agent/llm_client.py's context-size auto-detection reads this
+    # (llama-swap's /v1/models exposes it as context_length). Keep it in sync
+    # with -c / ${LLM_CONTEXT_SIZE} above — it is not derived automatically.
+    capabilities:
+      context: 4096
+
+  gemma-2-2b-it-Q4_K_M:
+    cmd: |
+      ${llama_server_bin}
+      --port ${PORT}
+      -m ${models_dir}/gemma-2-2b-it-Q4_K_M.gguf
+      -c ${ctx_size}
+      --parallel 1
+    capabilities:
+      context: 4096

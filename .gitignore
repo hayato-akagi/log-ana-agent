@@ -1,0 +1,12 @@
+.env
+
+__pycache__/
+*.pyc
+.pytest_cache/
+
+app/.venv/
+app/data/
+app/samples/*.zip
+
+llm/models/*
+!llm/models/.gitkeep

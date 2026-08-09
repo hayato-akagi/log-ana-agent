@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv --version)",
+      "Bash(python3 -m pytest -q)",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 src/cli.py investigate --help)",
+      "Bash(python3 -c \"import streamlit; print\\(streamlit.__version__\\)\")",
+      "Bash(pip3 show *)",
+      "Bash(lsof -nP -iTCP:8080 -sTCP:LISTEN)",
+      "Bash(rm -rf /tmp/real_run /tmp/real_demo.zip *)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(len\\(d\\), 'files'\\)\")",
+      "Bash(uv run python -c ' *)",
+      "Bash(uv run *)",
+      "Bash(.venv/bin/python -m pytest app/tests -q)",
+      "Bash(pytest tests *)",
+      "Bash(PYTHONPATH=src python3 -c ' *)",
+      "Bash(pytest tests/test_fallback_diagnosis.py -q)",
+      "Bash(uv sync *)",
+      "Bash(.venv/bin/python -c ' *)",
+      "Bash(.venv/bin/python -m pytest tests -q)"
+    ],
+    "additionalDirectories": [
+      "/private/tmp/real_run"
+    ]
+  }
+}
